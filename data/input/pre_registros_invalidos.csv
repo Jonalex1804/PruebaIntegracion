@@ -1,0 +1,16 @@
+patient_id,full_name,appointment_date,insurance_code
+P2001,Luis Torres,2026/04/23,IESS
+P2002,,2026-04-24,PRIVADO
+P2003,Sofia Mena,2026-04-25,SEGURO_X
+patient_id,full_name,appointment_date,insurance_code
+P2001,Luis Torres,2026/04/23,IESS
+P2002,,2026-04-24,PRIVADO
+P2003,Sofia Mena,2026-04-25,SEGURO_X
+patient_id,full_name,appointment_date,insurance_code
+P2001,Luis Torres,2026/04/23,IESS
+P2002,,2026-04-24,PRIVADO
+P2003,Sofia Mena,2026-04-25,SEGURO_X
+patient_id,full_name,appointment_date,insurance_code
+P1004,Luisa Gomez,2026/04/23,IESS
+P1005,,2026-04-24,PRIVADO
+P1006,Jose Mena,2026-04-25,OTRO

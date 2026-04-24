@@ -1,0 +1,152 @@
+openapi: 3.0.3
+info:
+  title: SaludVital Pre-Registrations API
+  version: 1.0.0
+  description: API futura para integrar Admisiones y Facturacion con mejor trazabilidad.
+servers:
+  - url: https://api.saludvital.local
+paths:
+  /api/pre-registrations:
+    post:
+      summary: Crear un pre-registro de paciente
+      operationId: createPreRegistration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PreRegistrationRequest'
+      responses:
+        '201':
+          description: Pre-registro creado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PreRegistrationResponse'
+        '400':
+          description: Datos invalidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Registro duplicado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    get:
+      summary: Consultar pre-registros por filtros
+      operationId: listPreRegistrations
+      parameters:
+        - in: query
+          name: appointmentDate
+          required: false
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: status
+          required: false
+          schema:
+            type: string
+            enum: [VALID, INVALID, PENDING]
+      responses:
+        '200':
+          description: Lista de pre-registros
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PreRegistrationDetail'
+  /api/pre-registrations/{patientId}:
+    get:
+      summary: Consultar el ultimo pre-registro valido de un paciente
+      operationId: getPreRegistrationByPatientId
+      parameters:
+        - in: path
+          name: patientId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Pre-registro encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PreRegistrationDetail'
+        '404':
+          description: Paciente o pre-registro no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    PreRegistrationRequest:
+      type: object
+      required:
+        - patientId
+        - fullName
+        - appointmentDate
+        - insuranceCode
+      properties:
+        patientId:
+          type: string
+          example: P1001
+        fullName:
+          type: string
+          example: Maria Perez
+        appointmentDate:
+          type: string
+          format: date
+          example: 2026-04-23
+        insuranceCode:
+          type: string
+          enum: [IESS, PRIVADO, NINGUNO]
+          example: IESS
+    PreRegistrationResponse:
+      type: object
+      properties:
+        preRegistrationId:
+          type: string
+          example: PR-20260423-0001
+        status:
+          type: string
+          example: VALID
+        message:
+          type: string
+          example: Pre-registro recibido correctamente
+    PreRegistrationDetail:
+      allOf:
+        - $ref: '#/components/schemas/PreRegistrationRequest'
+        - type: object
+          properties:
+            preRegistrationId:
+              type: string
+              example: PR-20260423-0001
+            status:
+              type: string
+              enum: [VALID, INVALID, PENDING]
+              example: VALID
+            createdAt:
+              type: string
+              format: date-time
+              example: 2026-04-23T10:30:15Z
+    ErrorResponse:
+      type: object
+      properties:
+        code:
+          type: string
+          example: INVALID_DATA
+        message:
+          type: string
+          example: appointmentDate debe tener formato YYYY-MM-DD

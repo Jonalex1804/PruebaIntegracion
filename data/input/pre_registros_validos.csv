@@ -1,0 +1,4 @@
+patient_id,full_name,appointment_date,insurance_code
+P1001,Maria Perez,2026-04-23,IESS
+P1002,Carlos Ruiz,2026-04-24,PRIVADO
+P1003,Ana Lopez,2026-04-25,NINGUNO

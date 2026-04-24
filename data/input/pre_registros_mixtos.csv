@@ -1,0 +1,16 @@
+patient_id,full_name,appointment_date,insurance_code
+P3001,Elena Mora,2026-04-26,IESS
+P3002,Jorge Vela,2026-04-27,PRIVADO
+P3003,Paula Navas,2026-04-28,
+patient_id,full_name,appointment_date,insurance_code
+P3001,Elena Mora,2026-04-26,IESS
+P3002,Jorge Vela,2026-04-27,PRIVADO
+P3003,Paula Navas,2026-04-28,
+patient_id,full_name,appointment_date,insurance_code
+P3001,Elena Mora,2026-04-26,IESS
+P3002,Jorge Vela,2026-04-27,PRIVADO
+P3003,Paula Navas,2026-04-28,
+patient_id,full_name,appointment_date,insurance_code
+P1007,Elena Diaz,2026-04-23,IESS
+P1008,Marco Villa,2026-13-01,PRIVADO
+P1009,Sofia Leon,2026-04-26,NINGUNO
